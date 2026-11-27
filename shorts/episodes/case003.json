@@ -1,0 +1,51 @@
+{
+ "type": "scene",
+ "case": "003",
+ "level": "어려움",
+ "think": 11,
+ "hook": "11초 안에 찾으면 상위 5%.",
+ "h1": "“1시간 전부터\n자고 있었어요.”",
+ "h2": "지금은 밤 11시. 거짓말의 증거는?",
+ "legend": "① 스탠드   ② 이불   ③ 머그컵",
+ "reveal_head": "거짓말의 증거는<br><span class=\"r\">③ 머그컵.</span>",
+ "e1": "김이 나는 커피 → 방금 탔다는 뜻.",
+ "e2": "1시간 전부터 잤다면 이미 식었어야 한다.",
+ "scene": {
+  "svg": "<g id=\"g0\"><!-- 방, 시계, 창문 -->\n        <path class=\"ln\" pathLength=\"1\" d=\"M0 470 H920\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"110\" y=\"50\" width=\"170\" height=\"150\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M195 50 V200 M110 125 H280\"/>\n        <circle class=\"ln\" pathLength=\"1\" cx=\"470\" cy=\"100\" r=\"54\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M470 52 V60 M518 100 H510 M470 148 V140 M422 100 H430\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M470 100 L455 74 M470 100 L470 58\" style=\"stroke-width:4\"/>\n      </g>\n      <g id=\"g1\"><!-- 침대 -->\n        <path class=\"ln\" pathLength=\"1\" d=\"M40 470 V250 H66 V470\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"66\" y=\"340\" width=\"310\" height=\"80\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M90 420 V470 M356 420 V470\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"82\" y=\"306\" width=\"96\" height=\"34\" rx=\"15\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M168 348 C200 300 228 372 262 318 C292 290 330 352 376 324 L376 396 C330 412 290 380 246 404 C210 420 186 386 168 404 Z\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M214 344 C232 356 244 336 262 350 M290 336 C306 352 320 330 338 346\"/>\n      </g>\n      <g id=\"g2\"><!-- 협탁, 스탠드(꺼짐) -->\n        <rect class=\"ln\" pathLength=\"1\" x=\"410\" y=\"360\" width=\"120\" height=\"110\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M410 410 H530 M462 386 H478\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M440 360 H500 M470 360 V292\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M428 292 H512 L494 242 H446 Z\" style=\"fill:#2b241c\"/>\n      </g>\n      <g id=\"g3\"><!-- 테이블, 머그컵, 김 -->\n        <path class=\"ln\" pathLength=\"1\" d=\"M630 380 H870\" style=\"stroke-width:4\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M652 380 V470 M848 380 V470\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M720 322 H772 V372 Q772 380 764 380 H728 Q720 380 720 372 Z\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M772 334 C796 334 796 364 772 364\"/>\n        <g id=\"steam\"><path class=\"ln\" d=\"M734 306 c-10 -14 10 -24 0 -38 c-10 -14 8 -22 0 -34\" style=\"stroke-width:2.5\"/>\n          <path class=\"ln\" d=\"M748 304 c-10 -14 10 -24 0 -38 c-10 -14 8 -22 0 -36\" style=\"stroke-width:2.5\"/>\n          <path class=\"ln\" d=\"M762 306 c-10 -14 10 -24 0 -38 c-10 -14 8 -22 0 -32\" style=\"stroke-width:2.5\"/></g>\n      </g>\n      <g id=\"tags\">\n        <circle class=\"tagc\" cx=\"470\" cy=\"210\" r=\"22\"/><text class=\"tagt\" x=\"470\" y=\"211\">1</text>\n        <circle class=\"tagc\" cx=\"300\" cy=\"288\" r=\"22\"/><text class=\"tagt\" x=\"300\" y=\"289\">2</text>\n        <circle class=\"tagc\" cx=\"820\" cy=\"300\" r=\"22\"/><text class=\"tagt\" x=\"820\" y=\"301\">3</text>\n      </g>\n      <circle id=\"ring\" cx=\"752\" cy=\"320\" r=\"92\" pathLength=\"1\" style=\"fill:none;stroke:var(--red);stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1\"/>",
+  "zoom": [
+   752,
+   320
+  ]
+ },
+ "logic": {
+  "claim": "1시간 전부터 잤다 (현재 23:00)",
+  "checks": [
+   [
+    "① 스탠드",
+    "꺼져 있음",
+    true
+   ],
+   [
+    "② 이불",
+    "흐트러져 있음",
+    true
+   ],
+   [
+    "③ 머그컵",
+    "김이 남 = 방금 탄 뜨거운 음료",
+    false
+   ],
+   [
+    "벽시계",
+    "11:00",
+    true
+   ]
+  ]
+ },
+ "answer": "③ 머그컵",
+ "reel": {
+  "caption": "지금은 밤 11시. \"1시간 전부터 자고 있었어요.\"\n이 방에서 거짓말의 증거를 찾아봐.\n\n정답은 영상 끝에 🔍\n몇 초 걸렸는지 댓글로.",
+  "hashtags": "#관찰력테스트 #추리퀴즈 #두뇌퀴즈 #퍼즐 #릴스",
+  "pinned": "찾았으면 번호 말고 걸린 시간만 남겨줘."
+ }
+}

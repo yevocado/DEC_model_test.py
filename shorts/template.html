@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fontsource-nanum-myeongjo-5.3.0/package/800.css">
+<link rel="stylesheet" href="fonts/fontsource-nanum-gothic-coding-5.3.0/package/index.css">
+<link rel="stylesheet" href="fonts/fontsource-nanum-gothic-coding-5.3.0/package/700.css">
+<style>
+@font-face { font-family: P; font-weight: 500; src: url(fonts/pretendard/Pretendard-Medium.otf); }
+@font-face { font-family: P; font-weight: 700; src: url(fonts/pretendard/Pretendard-Bold.otf); }
+:root { --bg: #efe6d2; --cream: #2b241c; --dim: #8c7f6a; --line: #cdbfa4; --red: #b5452f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { color: var(--cream); position: relative; }
+.serif { font-family: 'Nanum Myeongjo', serif; font-weight: 800; letter-spacing: -0.03em; }
+.mono { font-family: 'Nanum Gothic Coding', monospace; }
+.sans { font-family: P, sans-serif; }
+.abs { position: absolute; }
+.r { color: var(--red); }
+#stage { position: absolute; inset: 0; transform-origin: 50% 45%; }
+
+#case { left: 80px; top: 176px; width: 920px; display: flex; justify-content: space-between; font-size: 28px; color: var(--dim); }
+#case .mono { letter-spacing: 0.32em; } #case .sans { letter-spacing: 0.12em; }
+#case b { color: var(--red); font-weight: 700; }
+#rule { left: 80px; top: 228px; width: 920px; height: 2px; background: var(--red); transform-origin: left; }
+#hook { left: 0; width: 1080px; top: 860px; text-align: center; font-size: 74px; }
+#h1 { left: 80px; top: 290px; width: 920px; font-size: 92px; line-height: 1.22; white-space: pre-line; }
+#h2 { left: 80px; top: 546px; font-size: 44px; color: var(--red); }
+
+/* 상황 추리 */
+.row { left: 80px; width: 920px; height: 176px; border-top: 2px solid var(--line); }
+.row .who { position: absolute; left: 0; top: 26px; font-size: 28px; font-weight: 500; letter-spacing: 0.1em; color: var(--dim); }
+.row .say { position: absolute; left: 0; top: 70px; font-size: 66px; white-space: nowrap; }
+.row .st { position: absolute; right: 0; top: 24px; font-size: 30px; font-weight: 700; letter-spacing: 0.1em; opacity: 0; }
+.row .strike { position: absolute; left: -10px; top: 112px; height: 6px; width: 0; background: var(--red); }
+
+/* 비밀번호 */
+#boxes { left: 0; width: 1080px; top: 650px; display: flex; justify-content: center; gap: 40px; }
+.box { width: 190px; height: 210px; border: 3px solid var(--cream); display: flex; align-items: center; justify-content: center;
+       font-size: 150px; font-weight: 700; position: relative; }
+.box::after { content: ""; position: absolute; left: 50px; right: 50px; bottom: 42px; height: 4px; background: var(--dim); }
+.box.filled::after { display: none; }
+.crow { left: 80px; width: 920px; height: 104px; border-top: 2px solid var(--line); }
+.crow .no { position: absolute; left: 0; top: 30px; font-size: 44px; color: var(--dim); }
+.crow .tx { position: absolute; left: 76px; top: 26px; font-size: 52px; white-space: nowrap; }
+.crow .ul { position: absolute; left: 76px; top: 92px; height: 5px; width: 0; background: var(--red); }
+
+/* 그림 관찰 */
+#scene { left: 80px; top: 630px; width: 920px; height: 560px; overflow: hidden; }
+#scene svg { width: 920px; height: 560px; display: block; }
+#scene .ln { fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#scene .tagc { fill: var(--bg); stroke: var(--dim); stroke-width: 2.5; }
+#scene .tagt { fill: var(--dim); font-family: 'Nanum Gothic Coding'; font-size: 26px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+#torch { position: absolute; inset: 0; pointer-events: none; }
+#legend { left: 80px; top: 1212px; font-size: 32px; font-weight: 500; color: var(--dim); white-space: pre; }
+
+#timer { left: 80px; top: 1290px; width: 920px; border-top: 2px solid var(--line); padding-top: 18px; }
+#tl { font-size: 26px; font-weight: 500; letter-spacing: 0.12em; color: var(--dim); }
+#tv { font-size: 132px; font-weight: 700; line-height: 1.05; margin-top: 4px; transform-origin: left center; }
+#tv small { font-size: 70px; }
+#tbar { margin-top: 14px; height: 3px; background: var(--line); }
+#tfill { height: 100%; background: var(--cream); }
+#exp { left: 80px; top: 1290px; width: 920px; border-top: 2px solid var(--line); padding-top: 26px; opacity: 0; }
+#exp div { font-size: 40px; line-height: 1.6; white-space: nowrap; }
+#end { left: 80px; top: 1462px; font-size: 46px; color: var(--red); }
+.cur { display: inline-block; width: 0.42em; height: 0.9em; background: currentColor; vertical-align: -0.08em; margin-left: 0.06em; }
+
+#grain { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0.07; mix-blend-mode: multiply; image-rendering: pixelated; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 58% at 50% 46%, transparent 35%, rgba(120,95,60,.22) 100%); }
+#redvig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 62% at 50% 46%, transparent 45%, rgba(120,20,12,.55) 100%); opacity: 0; }
+#tone { position: absolute; inset: 0; background: #c9a978; mix-blend-mode: multiply; opacity: .10; }
+#flick, #black { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="case" class="abs"><span class="mono">CASE <b id="caseno"></b></span><span class="sans">잠깐, 정답 뭐야?</span></div>
+  <div id="rule" class="abs"></div>
+  <div id="hook" class="abs serif"></div>
+  <div id="h1" class="abs serif"></div>
+  <div id="h2" class="abs serif"></div>
+  <div id="area"></div>
+  <div id="timer" class="abs mono"><div id="tl" class="sans">남은 시간</div><div id="tv"></div><div id="tbar"><div id="tfill"></div></div></div>
+  <div id="exp" class="abs serif"><div id="e1"></div><div id="e2"></div></div>
+  <div id="end" class="abs serif"></div>
+</div>
+<div id="tone"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<div id="vig"></div><div id="redvig"></div><div id="flick"></div><div id="black"></div>
+
+<template id="sceneTpl">
+  <div id="scene" class="abs">
+    <svg viewBox="0 0 920 560">
+      <!-- 에피소드 JSON의 scene.svg가 여기에 들어감 -->
+    </svg>
+    <div id="torch"></div>
+  </div>
+  <div id="legend" class="abs sans"></div>
+</template>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, s, d) => clamp((t - s) / d);
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const rand = s => { const x = Math.sin(s * 12.9898) * 43758.5453; return x - Math.floor(x); };
+let S, E, SEG;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const len = s => [...s].length;
+
+window.init = spec => {
+  S = spec; E = spec.ep; SEG = Object.fromEntries(spec.typing.map(s => [s.id, s]));
+  $('caseno').textContent = E.case; $('hook').textContent = E.hook;
+  const area = $('area');
+  if (E.type === 'story') {
+    E.clues.forEach((c, i) => area.insertAdjacentHTML('beforeend',
+      `<div id="r${i}" class="abs row" style="top:${640 + 216 * i}px"><div class="who sans">${c[0]}</div><div class="say serif" id="c${i}"></div><div class="st sans">${c[2]}</div><div class="strike"></div></div>`));
+  } else if (E.type === 'code') {
+    area.insertAdjacentHTML('beforeend', `<div id="boxes" class="abs mono">${'<div class="box"></div>'.repeat(3)}</div>`);
+    E.clues.forEach((c, i) => area.insertAdjacentHTML('beforeend',
+      `<div id="r${i}" class="abs crow" style="top:${930 + 112 * i}px"><div class="no serif">${c[0]}</div><div class="tx serif" id="c${i}"></div><div class="ul"></div></div>`));
+  } else {
+    area.appendChild($('sceneTpl').content.cloneNode(true));
+    document.querySelector('#scene svg').innerHTML = E.scene.svg;
+  }
+};
+
+function typed(seg, t) {
+  const n = Math.floor((t - seg.start) * seg.cps), total = len(seg.text);
+  const shown = [...seg.text].slice(0, clamp(n, 0, total)).join('');
+  const cursor = t >= seg.start && n < total + 6 && (Math.floor(t * 2.2) % 2 === 0 || n < total);
+  return { shown, cursor };
+}
+function render(id, t) {
+  const seg = SEG[id], r = typed(seg, t);
+  $(id).innerHTML = esc(r.shown).replace(/\n/g, '<br>') + (r.cursor ? '<span class="cur"></span>' : '');
+}
+const segEnd = id => SEG[id].start + len(SEG[id].text) / SEG[id].cps;
+
+const g = $('grain').getContext('2d'); const img = g.createImageData(360, 640);
+function grain(frame) {
+  let s = frame * 9301 + 49297;
+  for (let i = 0; i < img.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s >> 16) & 255; img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = 255; }
+  g.putImageData(img, 0, 0);
+}
+
+window.setTime = function (t, frame) {
+  const R = S.reveal, hit = S.hit, done = t >= R, shown = t >= hit;
+  grain(frame);
+  $('flick').style.opacity = 0.012 * rand(frame + 1);
+
+  // 0–0.8초 훅
+  const hookOn = t < 0.8;
+  $('hook').style.opacity = hookOn ? ease(p(t, 0, 0.15)) : 0;
+  $('hook').style.transform = `translateY(${(1 - ease(p(t, 0, 0.2))) * 16}px)`;
+  ['case', 'rule', 'h1', 'h2', 'area', 'timer'].forEach(id => $(id).style.visibility = hookOn ? 'hidden' : 'visible');
+  $('rule').style.transform = `scaleX(${ease(p(t, 0.8, 0.5))})`;
+
+  // 질문 / 정답 헤드라인
+  if (!done) { render('h1', t); render('h2', t); }
+  else { $('h1').innerHTML = shown ? E.reveal_head : ''; $('h2').textContent = shown ? E.h2.replace(/\n/g, ' ') : ''; }
+
+  const typingRows = E.type !== 'scene';
+  if (typingRows) {
+    const n = E.clues.length, s0 = SEG.c0.start, sN = segEnd('c' + (n - 1)) + 0.15;
+    for (let i = 0; i < n; i++) {
+      const id = 'c' + i, row = $('r' + i);
+      render(id, t);
+      const active = t >= SEG[id].start && t < segEnd(id) + 0.15, any = t >= s0 && t < sN;
+      let o = t < SEG[id].start - 0.25 ? 0 : (any ? (active ? 1 : 0.45) : 0.9);
+      if (done) o = !shown ? 0 : (E.type === 'story' ? (E.clues[i][2] === '거짓' ? 1 : 0.5) : (i === E.decisive ? 1 : 0.6));
+      row.style.opacity = o;
+    }
+  }
+  if (E.type === 'story') {
+    E.clues.forEach((c, i) => {
+      const row = $('r' + i), lie = c[2] === '거짓', st = row.querySelector('.st');
+      st.style.opacity = shown ? p(t, S.mark + (lie ? 0.3 : 0.5), 0.05) : 0;
+      st.style.color = lie ? 'var(--red)' : 'var(--dim)';
+      if (lie) { row.querySelector('.strike').style.width = done ? ease(p(t, S.mark, 0.3)) * 640 + 'px' : 0;
+                 $('c' + i).style.color = done && t >= S.mark + 0.3 ? 'var(--dim)' : 'var(--cream)'; }
+    });
+  }
+  if (E.type === 'code') {
+    const boxes = document.querySelectorAll('.box');
+    $('boxes').style.opacity = p(t, 0.8, 0.1) * (done && !shown ? 0 : 1);
+    boxes.forEach((b, i) => {
+      let txt = '', col = 'var(--cream)';
+      if (shown) {
+        if (t < S.stops[i]) { txt = String(Math.floor(rand(frame * 13 + i * 7) * 10)); col = 'var(--dim)'; }
+        else { txt = E.answer[i]; }
+      }
+      b.textContent = txt; b.classList.toggle('filled', !!txt); b.style.color = col;
+      const fl = t >= S.unlock ? 1 - p(t, S.unlock, 0.6) : 0;
+      b.style.borderColor = fl > 0.02 ? 'var(--red)' : (shown && t >= S.unlock ? 'var(--red)' : 'var(--cream)');
+      b.style.boxShadow = fl > 0 ? `0 0 ${40 * fl}px rgba(184,57,43,${0.8 * fl})` : 'none';
+      const stopK = shown && t >= S.stops[i] ? 1 - p(t, S.stops[i], 0.15) : 0;
+      b.style.transform = `scale(${1 + 0.06 * stopK})`;
+    });
+    const ul = $('r' + E.decisive).querySelector('.ul');
+    ul.style.width = done ? ease(p(t, S.unlock + 0.2, 0.3)) * 620 + 'px' : 0;
+  }
+  if (E.type === 'scene') {
+    // 도면 그리기
+    S.draw.forEach(([a, b], k) => document.querySelectorAll(`#g${k} .ln`).forEach(el => {
+      if (el.closest('#steam')) return;
+      el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(p(t, a, b - a));
+    }));
+    const steamOn = p(t, S.draw[3][1] - 0.1, 0.3);
+    $('steam').style.opacity = steamOn * 0.75;
+    $('steam').style.transform = `translateY(${-((t * 14) % 14)}px)`;
+    $('tags').style.opacity = p(t, S.draw[3][1], 0.2);
+    render('legend', t);
+    $('scene').style.opacity = done && !shown ? 0 : 1; $('legend').style.opacity = done && !shown ? 0 : 1;
+    // 손전등: 생각할 시간 동안 일정한 속도로 훑음
+    const th = S.think, torch = $('torch');
+    if (false) {
+      const u = (t - th) / S.T, x = 460 + 380 * Math.sin(u * Math.PI * 2.3 + 0.4), y = 300 + 150 * Math.sin(u * Math.PI * 3.7);
+      torch.style.background = `radial-gradient(circle at ${x}px ${y}px, transparent 0 110px, rgba(20,17,14,${0.5 * p(t, th, 0.5)}) 230px)`;
+    } else torch.style.background = 'none';
+    // 공개: 빨간 원 + 확대
+    $('ring').style.strokeDashoffset = done ? 1 - ease(p(t, S.mark, 0.45)) : 1;
+    const z = done ? ease(p(t, S.mark + 0.5, 0.6)) : 0;
+    const svg = document.querySelector('#scene svg');
+    svg.style.transformOrigin = `${E.scene.zoom[0]}px ${E.scene.zoom[1]}px`; svg.style.transform = `scale(${1 + 0.5 * z})`;
+    ['g0', 'g1', 'g2'].forEach(id => $(id).style.opacity = 1 - 0.55 * z);
+  }
+
+  // 타이머
+  const T0 = S.think, left = Math.max(0, R - t);
+  $('timer').style.opacity = done ? 0 : p(t, T0 - 0.3, 0.2);
+  const v = Math.min(S.T, left), sec = Math.floor(v), dec = Math.floor((v - sec) * 10 + 1e-6);
+  $('tv').innerHTML = String(sec).padStart(2, '0') + `<small>.${dec}</small>`;
+  const danger = t >= R - 3.5;
+  $('tv').style.color = danger ? 'var(--red)' : 'var(--cream)';
+  $('tfill').style.width = clamp(left / S.T) * 100 + '%';
+  $('tfill').style.background = danger ? 'var(--red)' : 'var(--cream)';
+  const lt = S.ticks.filter(x => x <= t).pop();
+  $('tv').style.transform = `scale(${1 + 0.04 * (lt !== undefined && !done ? 1 - p(t, lt, 0.12) : 0)})`;
+
+  // 심장박동 맥동, 흔들림, 조명
+  let pulse = 0;
+  if (!done) for (const b of S.beats) for (const [off, gn] of [[0, 1], [0.17, 0.6]]) { const d = t - b - off; if (d >= 0 && d < 0.3) pulse += gn * Math.exp(-d / 0.07); }
+  let sx = 0, sy = 0;
+  if (t >= hit && t < hit + 0.4) { const k = 1 - p(t, hit, 0.4); sx = (rand(frame * 3) - .5) * 26 * k; sy = (rand(frame * 7) - .5) * 26 * k; }
+  $('stage').style.transform = 'none';
+  const tense = done ? 0 : clamp((t - T0) / S.T);
+  $('vig').style.opacity = 1;
+  $('redvig').style.opacity = 0;
+  $('black').style.opacity = 0;
+
+  // 해설
+  $('exp').style.opacity = done && t >= SEG.e1.start - 0.15 ? 1 : 0;
+  if (done) { render('e1', t); render('e2', t); render('end', t); } else { $('e1').textContent = $('e2').textContent = $('end').textContent = ''; }
+};
+</script>
+</body>
+</html>
