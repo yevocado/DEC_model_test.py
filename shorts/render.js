@@ -22,7 +22,7 @@ const txt = JSON.stringify(spec.ep) + spec.typing.map(s => s.text).join('') + 'ë
   } else {
     const out = path.join(__dirname, 'out', `${key}.mp4`);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', path.join(__dirname, 'out', key + '.wav'),
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round(FPS * spec.dur);
     for (let i = 0; i < n; i++) {
       await page.evaluate(([t, f]) => setTime(t, f), [i / FPS, i]);
