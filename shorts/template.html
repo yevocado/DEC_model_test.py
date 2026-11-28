@@ -34,6 +34,8 @@ body { color: var(--cream); position: relative; }
 .row .st { position: absolute; right: 0; top: 24px; font-size: 30px; font-weight: 700; letter-spacing: 0.1em; opacity: 0; }
 .row .strike { position: absolute; left: -10px; top: 112px; height: 6px; width: 0; background: var(--red); }
 
+.row.compact { height: 160px; }
+.row.compact .who { top: 16px; } .row.compact .say { top: 56px; font-size: 56px; } .row.compact .strike { top: 90px; }
 /* 비밀번호 */
 #boxes { left: 0; width: 1080px; top: 650px; display: flex; justify-content: center; gap: 40px; }
 .box { width: 190px; height: 210px; border: 3px solid var(--cream); display: flex; align-items: center; justify-content: center;
@@ -46,6 +48,7 @@ body { color: var(--cream); position: relative; }
 .crow .ul { position: absolute; left: 76px; top: 92px; height: 5px; width: 0; background: var(--red); }
 
 /* 그림 관찰 */
+.crow.compact { height: 96px; } .crow.compact .tx { font-size: 46px; top: 24px; } .crow.compact .no { top: 26px; font-size: 40px; } .crow.compact .ul { top: 82px; }
 #scene { left: 80px; top: 630px; width: 920px; height: 560px; overflow: hidden; }
 #scene svg { width: 920px; height: 560px; display: block; }
 #scene .ln { fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -114,11 +117,11 @@ window.init = spec => {
   const area = $('area');
   if (E.type === 'story') {
     E.clues.forEach((c, i) => area.insertAdjacentHTML('beforeend',
-      `<div id="r${i}" class="abs row" style="top:${640 + 216 * i}px"><div class="who sans">${c[0]}</div><div class="say serif" id="c${i}"></div><div class="st sans">${c[2]}</div><div class="strike"></div></div>`));
+      `<div id="r${i}" class="abs row${E.clues.length > 3 ? ' compact' : ''}" style="top:${640 + (E.clues.length > 3 ? 160 : 216) * i}px"><div class="who sans">${c[0]}</div><div class="say serif" id="c${i}"></div><div class="st sans">${c[2]}</div><div class="strike"></div></div>`));
   } else if (E.type === 'code') {
-    area.insertAdjacentHTML('beforeend', `<div id="boxes" class="abs mono">${'<div class="box"></div>'.repeat(3)}</div>`);
+    area.insertAdjacentHTML('beforeend', `<div id="boxes" class="abs mono">${'<div class="box"></div>'.repeat(E.answer.length)}</div>`);
     E.clues.forEach((c, i) => area.insertAdjacentHTML('beforeend',
-      `<div id="r${i}" class="abs crow" style="top:${930 + 112 * i}px"><div class="no serif">${c[0]}</div><div class="tx serif" id="c${i}"></div><div class="ul"></div></div>`));
+      `<div id="r${i}" class="abs crow${E.clues.length > 3 ? ' compact' : ''}" style="top:${(E.clues.length > 3 ? 900 : 930) + (E.clues.length > 3 ? 96 : 112) * i}px"><div class="no serif">${c[0]}</div><div class="tx serif" id="c${i}"></div><div class="ul"></div></div>`));
   } else {
     area.appendChild($('sceneTpl').content.cloneNode(true));
     document.querySelector('#scene svg').innerHTML = E.scene.svg;

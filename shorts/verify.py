@@ -4,6 +4,14 @@ import json, os, sys
 from itertools import permutations, product
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+def fb(s, guess):
+    """자물쇠 단서용: (자리까지 맞은 개수, 숫자만 맞고 자리 틀린 개수)"""
+    strike = sum(a == b for a, b in zip(s, guess))
+    common = sum(min(s.count(d), guess.count(d)) for d in set(guess))
+    return strike, common - strike
+
+CTX = {"fb": fb, "abs": abs, "sum": sum, "int": int, "len": len, "set": set}
+
 def verify(key):
     e = json.load(open(os.path.join(HERE, 'episodes', key + '.json'), encoding='utf-8'))
     L, typ = e['logic'], e['type']
@@ -11,7 +19,7 @@ def verify(key):
     if typ == 'story':   # 범인 c를 하나씩 가정 → 거짓 진술 수가 liars와 같은 경우만 해
         sols = []
         for c in L['people']:
-            liars = [p for p, cond in L['statements'].items() if not eval(cond, {}, {'c': c})]
+            liars = [p for p, cond in L['statements'].items() if not eval(cond, CTX, {'c': c})]
             ok = len(liars) == L['liars']
             print(f"  범인={c}: 거짓말 {liars}", "✓" if ok else "✗")
             if ok: sols.append(c)
@@ -20,9 +28,10 @@ def verify(key):
         cands = product(d, repeat=n) if L.get('repeat') else permutations(d, n)
         sols = []
         for p in cands:
-            s = ''.join(p); r = [bool(eval(c, {}, {'s': s})) for c in L['conditions']]
+            s = ''.join(p); r = [bool(eval(c, CTX, {'s': s})) for c in L['conditions']]
             if all(r): sols.append(s)
-            print(f"  {s}: " + ' '.join('O' if x else 'X' for x in r), "✓" if all(r) else "")
+            if all(r) or sum(r) >= len(r) - 1:   # 후보가 많으니 정답과 '하나 빼고 다 맞는' 오답만 출력
+                print(f"  {s}: " + ' '.join('O' if x else 'X' for x in r), "✓" if all(r) else "")
     elif typ == 'scene': # 주장과 모순되는 단서가 정확히 하나
         print(f"  주장: {L['claim']}")
         sols = []

@@ -18,7 +18,7 @@ def make_spec(key):
     draw = []
     if typ in ("story", "code"):
         for i, c in enumerate(ep["clues"]):
-            t = add(f"c{i}", c[1], t, 13) + 0.25
+            t = add(f"c{i}", c[1], t, 13 if len(ep["clues"]) <= 3 else 17) + 0.2
         t -= 0.05
     else:  # 도면을 선으로 그려 나간 뒤 범례 타이핑
         for g in range(4):
@@ -40,7 +40,7 @@ def make_spec(key):
     spec = dict(key=key, ep=ep, typing=typing, draw=draw, think=think_start, T=T, reveal=R, hit=round(hit, 3), dur=dur,
                 ticks=ticks, beats=beats, mark=round(hit + 0.33, 3))
     if typ == "code":
-        spec["stops"] = [round(hit + 0.35 + 0.25 * i, 3) for i in range(3)]
+        spec["stops"] = [round(hit + 0.35 + 0.25 * i, 3) for i in range(len(ep["answer"]))]
         spec["unlock"] = round(spec["stops"][-1] + 0.18, 3)
     return spec
 
