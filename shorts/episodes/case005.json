@@ -1,0 +1,52 @@
+{
+ "type": "scene",
+ "case": "005",
+ "level": "보통",
+ "think": 9,
+ "hook": "9초 안에 찾으면 상위 5%.",
+ "h1": "“하루 종일\n집에 있었어요.”",
+ "h2": "밖에는 비가 온다. 거짓말의 증거는?",
+ "legend": "① 열쇠   ② 우산   ③ 슬리퍼",
+ "reveal_head": "거짓말의 증거는<br><span class=\"r\">② 우산.</span>",
+ "e1": "우산에서 물이 떨어진다 → 방금 비를 맞았다.",
+ "e2": "집에만 있었다면 우산은 말라 있어야 한다.",
+ "answer": "② 우산",
+ "scene": {
+  "svg": "<g id=\"g0\">\n        <path class=\"ln\" pathLength=\"1\" d=\"M0 470 H920\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"50\" y=\"60\" width=\"220\" height=\"410\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"80\" y=\"95\" width=\"160\" height=\"150\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"80\" y=\"275\" width=\"160\" height=\"160\"/>\n        <circle class=\"ln\" pathLength=\"1\" cx=\"245\" cy=\"265\" r=\"9\"/>\n        <rect class=\"ln\" pathLength=\"1\" x=\"330\" y=\"60\" width=\"200\" height=\"150\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M430 60 V210 M330 135 H530\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M356 76 l-9 22 M398 80 l-9 22 M470 74 l-9 22 M512 84 l-9 22 M362 150 l-9 22 M404 160 l-9 22 M462 150 l-9 22 M508 162 l-9 22\" style=\"stroke-width:2\"/>\n      </g>\n      <g id=\"g1\">\n        <path class=\"ln\" pathLength=\"1\" d=\"M790 110 H900\" style=\"stroke-width:5\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M815 110 v18 q0 8 8 8 M855 110 v18 q0 8 8 8\"/>\n        <circle class=\"ln\" pathLength=\"1\" cx=\"863\" cy=\"150\" r=\"12\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M863 162 V212 M863 196 h11 M863 206 h8\"/>\n      </g>\n      <g id=\"g2\">\n        <rect class=\"ln\" pathLength=\"1\" x=\"320\" y=\"458\" width=\"230\" height=\"12\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M372 456 q-6 -24 18 -24 q24 0 18 24 Z M422 456 q-6 -24 18 -24 q24 0 18 24 Z\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M375 446 h30 M425 446 h30\"/>\n      </g>\n      <g id=\"g3\">\n        <path class=\"ln\" pathLength=\"1\" d=\"M660 360 V470 M740 360 V470\"/>\n        <ellipse class=\"ln\" pathLength=\"1\" cx=\"700\" cy=\"360\" rx=\"40\" ry=\"10\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M684 362 L693 262 Q700 252 707 262 L716 362\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M700 256 V206 q0 -24 -21 -24 q-18 0 -18 18\"/>\n        <path class=\"ln\" pathLength=\"1\" d=\"M630 480 q30 -9 70 -7 q50 2 80 9 q-40 8 -80 6 q-50 -2 -70 -8 Z\" style=\"stroke-width:2.5\"/>\n        <g id=\"steam\">\n          <path class=\"ln\" d=\"M690 292 q-6 10 0 15 q6 -5 0 -15 Z\" style=\"stroke-width:2.5\"/>\n          <path class=\"ln\" d=\"M713 322 q-6 10 0 15 q6 -5 0 -15 Z\" style=\"stroke-width:2.5\"/>\n          <path class=\"ln\" d=\"M752 394 q-6 10 0 15 q6 -5 0 -15 Z\" style=\"stroke-width:2.5\"/>\n          <path class=\"ln\" d=\"M756 438 q-6 10 0 15 q6 -5 0 -15 Z\" style=\"stroke-width:2.5\"/>\n        </g>\n      </g>\n      <g id=\"tags\">\n        <circle class=\"tagc\" cx=\"850\" cy=\"62\" r=\"22\"/><text class=\"tagt\" x=\"850\" y=\"63\">1</text>\n        <circle class=\"tagc\" cx=\"772\" cy=\"236\" r=\"22\"/><text class=\"tagt\" x=\"772\" y=\"237\">2</text>\n        <circle class=\"tagc\" cx=\"512\" cy=\"414\" r=\"22\"/><text class=\"tagt\" x=\"512\" y=\"415\">3</text>\n      </g>\n      <circle id=\"ring\" cx=\"700\" cy=\"360\" r=\"120\" pathLength=\"1\" style=\"fill:none;stroke:var(--red);stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1\"/>",
+  "zoom": [
+   700,
+   360
+  ],
+  "drip": true
+ },
+ "logic": {
+  "claim": "하루 종일 집에 있었다 (밖에는 비)",
+  "checks": [
+   [
+    "① 열쇠",
+    "걸이에 걸려 있음",
+    true
+   ],
+   [
+    "③ 슬리퍼",
+    "현관에 가지런히 놓여 있음",
+    true
+   ],
+   [
+    "창밖",
+    "비가 내림",
+    true
+   ],
+   [
+    "② 우산",
+    "물이 떨어지고 바닥에 물웅덩이",
+    false
+   ]
+  ]
+ },
+ "reel": {
+  "caption": "비 오는 날, \"하루 종일 집에 있었어요.\"\n현관에서 거짓말의 증거를 찾아봐.\n\n제한 시간 9초. 정답은 영상 끝에 🔍",
+  "hashtags": "#관찰력테스트 #추리퀴즈 #두뇌퀴즈 #퍼즐 #릴스",
+  "pinned": "찾았으면 번호 말고 걸린 시간만 남겨줘."
+ }
+}

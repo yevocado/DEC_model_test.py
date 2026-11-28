@@ -208,7 +208,7 @@ window.setTime = function (t, frame) {
     }));
     const steamOn = p(t, S.draw[3][1] - 0.1, 0.3);
     $('steam').style.opacity = steamOn * 0.75;
-    $('steam').style.transform = `translateY(${-((t * 14) % 14)}px)`;
+    $('steam').style.transform = `translateY(${(E.scene.drip ? 1 : -1) * ((t * 14) % 14)}px)`;
     $('tags').style.opacity = p(t, S.draw[3][1], 0.2);
     render('legend', t);
     $('scene').style.opacity = done && !shown ? 0 : 1; $('legend').style.opacity = done && !shown ? 0 : 1;
