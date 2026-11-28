@@ -11,7 +11,10 @@ for k in "$@"; do
   node render.js "$k" video
   python3 - "$k" <<'PY'
 import json, sys
-k = sys.argv[1]; e = json.load(open(f"episodes/{k}.json", encoding="utf-8")); r = e["reel"]
+import re
+k = sys.argv[1]; e = json.load(open(f"episodes/{k}.json", encoding="utf-8")); r = dict(e["reel"])
+T = json.load(open(f"out/{k}.spec.json", encoding="utf-8"))["T"]
+for f in ("caption", "pinned"): r[f] = re.sub(r"\d+초 안에", f"{T}초 안에", r[f])
 open(f"out/{k}_reel.txt", "w", encoding="utf-8").write(
   f"[CASE {e['case']}] {e['type']} · {e['level']}\n\n■ 릴스 캡션\n{r['caption']}\n\n{r['hashtags']}\n\n■ 고정 댓글\n{r['pinned']}\n\n■ 정답(업로드 전 확인용)\n{e['answer']}\n")
 PY

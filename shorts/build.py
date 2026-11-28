@@ -8,29 +8,46 @@ def L(s): return len(s)
 
 def make_spec(key):
     ep = load(key); typ = ep["type"]
-    typing = []
-    def add(id, text, start, cps, phase="pre"):
-        typing.append(dict(id=id, text=text, start=round(start, 3), cps=cps, phase=phase))
-        return start + L(text) / cps
-    t = 0.85
-    t = add("h1", ep["h1"], t, 22) + 0.1
-    t = add("h2", ep["h2"], t, 24) + 0.15
-    draw = []
-    if typ in ("story", "code"):
-        for i, c in enumerate(ep["clues"]):
-            t = add(f"c{i}", c[1], t, 13 if len(ep["clues"]) <= 3 else 17) + 0.2
-        t -= 0.05
-    else:  # 도면을 선으로 그려 나간 뒤 범례 타이핑
-        for g in range(4):
-            draw.append([round(t, 3), round(t + 0.55, 3)]); t += 0.6
-        t = add("legend", ep["legend"], t + 0.05, 20) + 0.2
-    think_start = round(t, 3); T = ep["think"]; R = round(think_start + T, 3)
+    # 영상 길이는 항상 20초: 0~15초 문제, 15~20초 정답 공개.
+    # 질문·단서 타이핑이 끝난 뒤 남는 시간을 정수 초로 잘라 '생각할 시간'으로 쓴다 (최소 6초).
+    DUR, R = 20.0, 15.0
+    def lay(clue_cps):
+        typing = []
+        def add(id, text, start, cps, phase="pre"):
+            typing.append(dict(id=id, text=text, start=round(start, 3), cps=cps, phase=phase))
+            return start + L(text) / cps
+        t = 0.85
+        t = add("h1", ep["h1"], t, 22) + 0.1
+        t = add("h2", ep["h2"], t, 24) + 0.15
+        draw = []
+        if typ in ("story", "code"):
+            for i, c in enumerate(ep["clues"]):
+                t = add(f"c{i}", c[1], t, clue_cps) + 0.2
+            t -= 0.05
+        else:  # 도면을 선으로 그려 나간 뒤 범례 타이핑
+            for g in range(4):
+                draw.append([round(t, 3), round(t + 0.55, 3)]); t += 0.6
+            t = add("legend", ep["legend"], t + 0.05, 20) + 0.2
+        return typing, draw, t, add
+    cps = 13 if len(ep.get("clues", [])) <= 3 else 17
+    while True:
+        typing, draw, t, add = lay(cps)
+        if R - t >= 6 or cps >= 30: break
+        cps += 1
+    T = int(R - t)
+    if T < 6:
+        raise SystemExit(f"{key}: 질문·단서가 너무 길어 생각할 시간이 {R - t:.1f}초뿐이야. 문장을 줄여줘.")
+    think_start = round(R - T, 3)
+    # 도발 문구·캡션의 'N초 안에'를 실제 생각할 시간으로 맞춘다
+    import re
+    ep["hook"] = re.sub(r"\d+초 안에", f"{T}초 안에", ep["hook"])
+    ep["think"] = T
     hit = R
     e1s = hit + 0.9
     e1e = add("e1", ep["e1"], e1s, 30, "post")
     e2e = add("e2", ep["e2"], e1e + 0.15, 30, "post")
     add("end", "몇 초 걸렸나. 댓글로.", e2e + 0.35, 14, "post")
-    dur = round(R + 5.0, 2)
+    dur = DUR
     ticks, x = [], think_start
     while x < R - 0.05:
         ticks.append(round(x, 3)); x += max(0.22, 1.0 - 0.78 * (x - think_start) / max(1, T - 1.5))
