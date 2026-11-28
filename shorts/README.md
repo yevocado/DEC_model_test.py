@@ -14,8 +14,8 @@
 ## 매일 루틴
 
 1. `history.md`를 읽고 다음 CASE 번호와 이미 쓴 소재를 확인한다.
-2. 세 유형(story, code, scene) 중 **무작위로 서로 다른 두 개**를 고른다.
-   `python3 -c "import random; print(random.sample(['story','code','scene'], 2))"`
+2. 매일 **story 1편 + code 1편**을 만든다. scene(그림 관찰)은 2026-11-28부터 제작을 중단했다.
+   템플릿 지원은 남겨두니 다시 쓰고 싶으면 이 줄만 바꾸면 된다.
 3. 유형마다 **새 문제**를 하나씩 만들어 `episodes/caseNNN.json`으로 저장한다.
    - 소재, 단서 구조, 정답 패턴이 `history.md`의 기록과 겹치면 안 된다.
    - 난이도는 쉬움·보통·어려움 중에서 고르고, `think`는 7·9·11초로 맞춘다.
