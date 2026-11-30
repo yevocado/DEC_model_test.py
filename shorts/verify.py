@@ -20,7 +20,7 @@ def verify(key):
         sols = []
         for c in L['people']:
             liars = [p for p, cond in L['statements'].items() if not eval(cond, CTX, {'c': c})]
-            ok = len(liars) == L['liars'] and (not L.get('culprit_lies') or c in liars)
+            ok = len(liars) == L['liars'] and (not L.get('culprit_lies') or c in liars) and (not L.get('culprit_truth') or c not in liars)
             print(f"  범인={c}: 거짓말 {liars}", "✓" if ok else "✗")
             if ok: sols.append(c)
     elif typ == 'code':  # 자릿수 전부 대입
